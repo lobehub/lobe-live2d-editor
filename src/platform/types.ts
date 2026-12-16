@@ -7,7 +7,7 @@ import type { ModelPricing } from '../lib/imageCost.ts';
 import type { DetectedPart } from '../lib/splitPlan.ts';
 import type {
   DraftDetail, DraftRow, GalleryItem, GenerateRequest, GeneratedImage, ProjectDetail, ProjectRow, SaveInput,
-  SessionInfo, SpeechOptions, SubmitInput, VersionRow, WorkshopItem, WorkshopTerms,
+  SessionInfo, SpeechOptions, StorePublishInput, StorePublishResult, StoreSubmission, SubmitInput, VersionRow, WorkshopItem, WorkshopTerms,
 } from './contract.ts';
 
 export interface PlatformServices {
@@ -65,5 +65,11 @@ export interface PlatformServices {
     submitItem(input: SubmitInput): Promise<WorkshopItem>;
     withdrawItem(id: string): Promise<void>;
     workshopFileUrl(id: string, what: { kind: 'thumb' } | { name: string }): string;
+  };
+  /** Submitting a finished character pack to the LobePet store; leave out to hide the entry. */
+  store?: {
+    listMine(): Promise<StoreSubmission[]>;
+    /** Uploads the pack and asks the store to check it; rejects with `StorePublishError` when it cannot be sent. */
+    publish(input: StorePublishInput, opts?: { onStatus?: (status: string) => void }): Promise<StorePublishResult>;
   };
 }

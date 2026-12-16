@@ -89,7 +89,7 @@ $ pnpm dev
 
 ## 📦 作为包使用
 
-编辑器以 `@lobehub/live2d-editor` 发布，用来嵌入到应用里。账号、AI 和存储由应用通过 `setPlatform` 提供（接口见 `src/platform/types.ts`）；不设置时作品保存在浏览器里。
+编辑器以 `@lobehub/live2d-editor` 发布，用来嵌入到应用里。账号、AI 和存储由应用通过 `setPlatform` 提供（接口见 `src/platform/types.ts`）；不设置时作品保存在浏览器里。平台提供 `store`（`publish`、`listMine`）时，导出面板会出现「发布到 LobePet 商店」按钮；不提供就不显示。
 
 ```tsx
 import { Editor, configureEditor, setPlatform } from '@lobehub/live2d-editor';

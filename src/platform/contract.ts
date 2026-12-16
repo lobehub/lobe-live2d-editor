@@ -206,3 +206,45 @@ export class UploadBannedError extends ProjectError {
     super(message, 403);
   }
 }
+
+// ---- store publishing ---------------------------------------------------------------------------------------------
+
+/** A finished character pack handed to the platform to be submitted to the LobePet store. */
+export interface StorePublishInput {
+  author: string;
+  changelog: string;
+  description: string;
+  /** the pack's id, which becomes the store entry's id */
+  id: string;
+  license: string;
+  name: string;
+  /** x.y.z, higher than any version already submitted under this id */
+  version: string;
+  /** the .lobepet.zip */
+  zip: Blob;
+}
+
+export type StoreReviewState = 'approved' | 'not_required' | 'pending' | 'rejected';
+
+export interface StorePublishResult {
+  /** what the store's checks found wrong with the pack; empty when it was accepted */
+  errors: string[];
+  /** the version made from it (waiting for a person's review), or null when the checks refused the pack */
+  version: { reviewStatus: StoreReviewState; version: string } | null;
+}
+
+/** One of my entries in the store with the review state of each version. */
+export interface StoreSubmission {
+  id: string;
+  name: string;
+  versions: { createdAt: string; reviewNotes: string | null; reviewStatus: StoreReviewState; version: string }[];
+}
+
+/** Why the platform refused a submission before or while sending it (not on the list, not signed in, id taken, ...). */
+export class StorePublishError extends Error {
+  constructor(message: string, readonly code: 'forbidden' | 'invalid' | 'taken' | 'unavailable' | 'unauthorized' = 'unavailable') {
+    super(message);
+    this.name = 'StorePublishError';
+  }
+}
+

@@ -89,7 +89,7 @@ Open <http://localhost:5173>. The sample character loads and starts moving right
 
 ## 📦 Use it as a package
 
-The editor is published as `@lobehub/live2d-editor` and is meant to be embedded in an app. The app supplies the account, AI and storage through `setPlatform` (see `src/platform/types.ts`); without one the editor keeps works in the browser.
+The editor is published as `@lobehub/live2d-editor` and is meant to be embedded in an app. The app supplies the account, AI and storage through `setPlatform` (see `src/platform/types.ts`); without one the editor keeps works in the browser. A platform that provides `store` (`publish`, `listMine`) makes the export panel show a "Publish to the LobePet store" button; without it the button is hidden.
 
 ```tsx
 import { Editor, configureEditor, setPlatform } from '@lobehub/live2d-editor';

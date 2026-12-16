@@ -14,6 +14,9 @@ export const setPlatform = (platform: PlatformServices): void => {
   current = platform;
 };
 
+/** Whether the platform can submit packs to the LobePet store; the entry is hidden when it cannot. */
+export const hasStore = (): boolean => !!platform().store;
+
 /** Whether the platform can publish to the workshop; the entry is hidden when it cannot. */
 export const hasWorkshop = (): boolean => !!platform().workshop;
 
@@ -66,3 +69,8 @@ export const submitItem: NonNullable<PlatformServices['workshop']>['submitItem']
 export const withdrawItem: NonNullable<PlatformServices['workshop']>['withdrawItem'] = ((...args: never[]) => (platform().workshop!.withdrawItem as (...a: never[]) => unknown)(...args)) as never;
 export const workshopFileUrl: NonNullable<PlatformServices['workshop']>['workshopFileUrl'] = ((...args: never[]) => (platform().workshop!.workshopFileUrl as (...a: never[]) => unknown)(...args)) as never;
 export const generatedImageUrl: PlatformServices['ai']['generatedImageUrl'] = ((...args: never[]) => (platform().ai.generatedImageUrl as (...a: never[]) => unknown)(...args)) as never;
+
+// store
+export const publishToStore: NonNullable<PlatformServices['store']>['publish'] = (input, opts) => platform().store!.publish(input, opts);
+export const listMyStore: NonNullable<PlatformServices['store']>['listMine'] = () => platform().store!.listMine();
+
